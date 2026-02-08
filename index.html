@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal Day 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:#fff0f5;
+    overflow:hidden;
+}
+
+.page{
+    display:none;
+    height:100vh;
+    width:100vw;
+    text-align:center;
+    padding:20px;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* PAGE 1 */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,60px);
+    gap:10px;
+    margin-top:20px;
+}
+
+.cell{
+    width:60px;
+    height:60px;
+    background:#fff;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.selected{
+    background:#ffb6c1;
+}
+
+/* PAGE 2 */
+.popup{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.5); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+button{
+    padding:10px 25px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+}
+
+/* PAGE 3 */
+.roses{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.rose{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+.message{
+    background:rgba(255,255,255,0.88);
+    padding:25px;
+    border-radius:20px;
+    max-width:90%;
+}
+
+.teaser{
+    margin-top:20px;
+    font-style:italic;
+    color:#8b0000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h2>Sona 💗 find the word <br><br> ❤️ LOVE ❤️</h2>
+    <div class="grid" id="grid"></div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="popup">
+        <h2>🌹</h2>
+        <p style="margin:15px 0;">
+            Sona,<br><br>
+            I know we're already couples,<br>
+            but I'll ask this again,<br><br>
+            <b>WILL YOU BE MY GIRL FOREVER ?</b>
+        </p>
+        <button class="yes" onclick="goPage3()">Yes</button>
+        <button class="no" onclick="noClicked()">No</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="roses" id="roses"></div>
+    <div class="message">
+        <p>
+            It's the second day of valentine week,<br>
+            and the second gift too 💕<br><br>
+            Here's for the proposal day, Sona,<br>
+            I'm head over heels in love with you ❤️<br><br>
+            <b>Will you be my girlfriend ?</b>
+        </p>
+        <button class="yes" onclick="finalYes()">Yess</button>
+        <p id="finalMsg" style="margin-top:15px;font-weight:bold;"></p>
+        <div class="teaser">Tomorrow’s teaser 🍫 Chocolate Day…</div>
+    </div>
+</div>
+
+<script>
+/* PAGE 1 LOGIC */
+const letters = ["L","O","V","E","A","B","C","D","F","G","H","I","J","K","M","N"];
+let selected = "";
+
+const grid = document.getElementById("grid");
+
+letters.forEach(letter=>{
+    const div = document.createElement("div");
+    div.className="cell";
+    div.innerText=letter;
+    div.onclick=()=>{
+        div.classList.add("selected");
+        selected += letter;
+        if(selected === "LOVE"){
+            setTimeout(()=>{
+                switchPage(1,2);
+            },500);
+        }
+    };
+    grid.appendChild(div);
+});
+
+/* PAGE SWITCH */
+function switchPage(from,to){
+    document.getElementById("page"+from).classList.remove("active");
+    document.getElementById("page"+to).classList.add("active");
+}
+
+/* PAGE 2 */
+function noClicked(){
+    alert("There is no denial about it 😌");
+    setTimeout(()=>{
+        goPage3();
+    },500);
+}
+
+function goPage3(){
+    switchPage(2,3);
+    createRoses();
+}
+
+/* PAGE 3 */
+function finalYes(){
+    document.getElementById("finalMsg").innerText="I LOVE YOU SO MUCHHHH 💖";
+}
+
+function createRoses(){
+    const container=document.getElementById("roses");
+    for(let i=0;i<30;i++){
+        const span=document.createElement("span");
+        span.className="rose";
+        span.innerText="🌹";
+        span.style.left=Math.random()*100+"vw";
+        span.style.animationDuration=3+Math.random()*5+"s";
+        container.appendChild(span);
+    }
+}
+</script>
+
+</body>
+          </html>
